@@ -1,0 +1,15 @@
+<table border="1">
+<tr>
+ <th>Student</th><th>From</th><th>To</th><th>Reason</th><th>Action</th>
+</tr>
+<tr th:each="l : ${leaves}">
+ <td th:text="${l.student.name}"></td>
+ <td th:text="${l.fromDate}"></td>
+ <td th:text="${l.toDate}"></td>
+ <td th:text="${l.reason}"></td>
+ <td>
+  <a th:href="@{'/admin/approve/' + ${l.id}}">Approve</a>
+  <a th:href="@{'/admin/reject/' + ${l.id}}">Reject</a>
+ </td>
+</tr>
+</table>
